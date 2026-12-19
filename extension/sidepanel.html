@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Margin</title>
+<style>
+  :root { --bg:#ffffff; --bg2:#f6f5f2; --fg:#1f1e1c; --mut:#6b6862; --line:#e4e1da; --acc:#0f766e; --acc2:#e6f2f1; --warn:#b45309; --bad:#b91c1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#262624; --bg2:#30302e; --fg:#f1efe9; --mut:#a8a49b; --line:#3f3e3a; --acc:#2dd4bf; --acc2:#183a37; --warn:#f59e0b; --bad:#f87171; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  .hd { display:flex; align-items:center; gap:8px; padding: 12px 14px 6px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  .hd .name { font-weight: 700; font-size: 15px; flex:1; }
+  .tabs { display:flex; gap:2px; padding: 0 8px; border-bottom:1px solid var(--line); position: sticky; top: 40px; background: var(--bg); z-index: 2; }
+  .tab { border:0; background:transparent; color:var(--mut); padding:8px; cursor:pointer; font-size:12.5px; border-bottom:2px solid transparent; }
+  .tab.on { color: var(--fg); border-bottom-color: var(--acc); font-weight:600; }
+  #body { padding: 12px 14px 40px; }
+  .card { background: var(--bg2); border:1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .row { display:flex; align-items:center; gap:6px; flex-wrap: wrap; }
+  .sp { flex:1; }
+  .mut { color: var(--mut); font-size: 12px; }
+  .h2 { font-weight:700; font-size: 13px; margin: 14px 0 6px; }
+  .big { font-size: 20px; font-weight: 700; }
+  .bar { height: 7px; background: var(--line); border-radius: 4px; overflow:hidden; margin: 6px 0; }
+  .bar i { display:block; height:100%; background: var(--acc); }
+  .b { border:1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 7px; padding: 2px 8px; font-size: 11.5px; cursor:pointer; }
+  .b:hover { border-color: var(--acc); }
+  .b.p { background: var(--acc); border-color: var(--acc); color: #fff; }
+  @media (prefers-color-scheme: dark) { .b.p { color:#062a27; } }
+  .b.danger { color: var(--bad); }
+  input[type=text], textarea { width:100%; border:1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 12.5px; }
+  textarea { resize: vertical; min-height: 54px; }
+  .item { border:1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; }
+  .item .t { font-weight: 600; }
+  .clip { display:-webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow:hidden; white-space: pre-wrap; word-break: break-word; margin: 3px 0 6px; font-size: 12.5px; }
+  .item.open .clip { -webkit-line-clamp: unset; }
+  .chip { font-size: 10.5px; padding: 1px 6px; border-radius: 9px; background: var(--acc2); color: var(--acc); }
+  .turn { display:flex; gap:8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); align-items:flex-start; }
+  .turn .n { color: var(--mut); width: 20px; font-size: 11px; padding-top: 2px; }
+  .turn .txt { flex:1; min-width:0; cursor:pointer; }
+  .turn .txt .clip { -webkit-line-clamp: 3; }
+  .turn.pinned { background: var(--acc2); border-radius: 6px; }
+  .who { font-weight:600; font-size: 11.5px; }
+  .empty { color: var(--mut); text-align:center; padding: 22px 0; }
+  .toast { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--fg); color: var(--bg); padding: 8px 12px; border-radius: 8px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="hd"><span class="name">Margin</span><span class="mut" id="status"></span></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="body"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

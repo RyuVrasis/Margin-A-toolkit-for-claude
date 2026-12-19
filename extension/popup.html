@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 290px; margin: 0; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f1e1c; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #f1efe9; background: #262624; } .card { background:#30302e !important; border-color:#3f3e3a !important; } .mut { color:#a8a49b !important; } button { background:#30302e; color:#f1efe9; border-color:#3f3e3a !important; } }
+  .wrap { padding: 14px; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  .card { background: #f6f5f2; border: 1px solid #e4e1da; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; }
+  .row { display: flex; align-items: baseline; }
+  .sp { flex: 1; }
+  .pct { font-size: 18px; font-weight: 700; }
+  .bar { height: 6px; background: #e4e1da; border-radius: 3px; overflow: hidden; margin: 5px 0 3px; }
+  .bar i { display: block; height: 100%; background: #0f766e; }
+  .mut { color: #6b6862; font-size: 11.5px; }
+  button { width: 100%; margin-top: 6px; padding: 7px; border-radius: 8px; border: 1px solid #e4e1da; background: #fff; cursor: pointer; font-size: 13px; }
+  button.p { background: #0f766e; border-color: #0f766e; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Margin for Claude</h1>
+  <div id="usage"></div>
+  <button class="p" id="side">Open side panel (pins on any tab)</button>
+  <button id="panel">Open the panel inside claude.ai</button>
+  <button id="open">Open claude.ai</button>
+  <div class="mut" style="margin-top:10px">Shortcuts: Alt+Shift+M side panel, Alt+Shift+K panel on claude.ai. Not affiliated with Anthropic.</div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
