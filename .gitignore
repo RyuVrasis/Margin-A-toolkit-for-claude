@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Packaged builds
+*.zip
+*.crx
+*.pem
+dist/
+build/
+
+# Node (if tooling is added later)
+node_modules/
+npm-debug.log*
+
+# Personal Margin backups (may contain your prompts and history)
+margin-backup-*.json
+
+# Env / secrets
+.env
+.env.*
